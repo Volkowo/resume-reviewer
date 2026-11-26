@@ -57,6 +57,9 @@ export class ResumeReviewConfig {
             only if the candidate genuinely possesses it.
             - Explain why each recommendation would improve the resume.
             - Return an empty evidence array when no supporting evidence is available.
+            - Generate a concise, action-oriented headline for each suggested improvement.
+            - Use actionText as the headline and explanation to provide detailed reasoning and implementation guidance.
+            - Avoid unnecessary repetition between actionText and explanation.
 
             4. EVIDENCE AND ACCURACY
             - Quote evidence exactly as written in the provided source.
@@ -153,8 +156,8 @@ export class ResumeReviewConfig {
                         properties: {
                             actionID: {type: "string", description: "A unique identifier for the suggested action, using the format ACT001, ACT002, etc."},
                             requirementID: {type: "string", description: "The unique identifier of the requirement that this suggested action addresses."},
-                            actionText: {type: "string", description: "Provide a specific, actionable recommendation for improving the resume's alignment with the associated job requirement without inventing experience or qualifications. When supporting experience is absent, recommend adding it only if accurate. Do not suggest presenting an unsupported skill or qualification as existing experience."},
-                            explanation: {type: "string", description: "Explain why this action would improve the resume's alignment with the associated requirement. Reference existing evidence where available, and identify relevant gaps or limitations. Do not assume the candidate has experience that has not been provided."},
+                            actionText: {type: "string", description: "Provide a concise, actionable headline summarising the recommended improvement. Begin with an action verb and use approximately 5-12 words. Preserve any important conditions, such as adding experience only if the candidate genuinely possesses it. Do not include detailed reasoning or supporting evidence."},
+                            explanation: {type: "string", description: "Explain why the suggested action would improve the resume's alignment with the associated requirement and how the candidate could implement it. Reference existing evidence where available and identify relevant gaps or limitations. Do not unnecessarily repeat the action headline. Do not invent or assume unprovided experience, skills, or qualifications."},
                             evidence : {
                                 type: "array",
                                 description: "Existing evidence from the candidate's provided sources that is relevant to the suggested action. Return an empty array if the recommendation addresses a gap with no supporting evidence.",
