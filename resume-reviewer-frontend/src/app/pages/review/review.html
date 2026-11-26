@@ -32,10 +32,32 @@
                 <p role="alert">{{ error() }}</p>
             }
 
-            @if (feedback()) {
+            @if (feedback(); as review) {
                 <!-- <h4>Review</h4>
                 <markdown [data]="feedback()"></markdown> -->
-                <pre>{{ feedback() }}</pre>
+                <h2> Review Summary </h2>
+                <p> {{review.reviewSummary}}</p>
+
+                <h2> Requirements from Job Description</h2>
+                @for(requirement of review.requirements; track requirement.requirementID) {
+                    <h5>{{requirement.requirementText}}</h5>
+                    <p>Match: {{requirement.matchType}} - {{requirement.explanation}}</p>
+                    <p>Evidence: </p>
+                    @for(evidence of requirement.evidence; track evidence.evidenceID) {
+                        <li>Source Type: {{evidence.sourceType}}; Source Text: {{evidence.sourceText}}</li>
+                    }
+                }
+
+                <h2>Suggested Actions</h2>
+                @for(action of review.suggestedActions; track action.actionID) {
+                    <li>For requirement {{action.requirementID}} - {{action.text}}</li>
+                    <p>Evidence: </p>
+                    @for(evidence of action.evidence; track evidence.evidenceID) {
+                        <li>Source Type: {{evidence.sourceType}}; Source Text: {{evidence.sourceText}}</li>
+                    }
+                }
+
+                <pre>{{ review | json }}</pre>
             }
         </main>
     </div>

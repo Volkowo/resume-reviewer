@@ -2,9 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { MarkdownComponent } from 'ngx-markdown';
+import { JsonPipe } from '@angular/common';
+import type { ReviewFeedback } from './types/feedbackInterface'
 
 @Component({
-  imports: [FormsModule, MarkdownComponent],
+  imports: [FormsModule, MarkdownComponent, JsonPipe],
   selector: 'app-review',
   styleUrl: './review.css',
   templateUrl: './review.html',
@@ -61,7 +63,7 @@ export class Review implements OnInit {
   submittedJobDesc = signal('');
   submittedResume = signal('');
   test = signal('');
-  feedback = signal('');
+  feedback = signal<ReviewFeedback | null>(null);
   loading = signal(false);
   error = signal('');
   submitted = signal(false);
@@ -94,17 +96,17 @@ export class Review implements OnInit {
 
     if(jobDesc && resume ) {
       this.loading.set(true);
-      this.feedback.set('');
+      this.feedback.set(null);
       this.error.set('');
 
       this.http.post('http://localhost:3000/api/review', { jobDesc, resume }).subscribe({
         next: (res: any) => {
-          const feedback = JSON.stringify(res.feedback, null, 2); // Pretty-print the feedback JSON
+          // const feedback = JSON.stringify(res.feedback, null, 2); // Pretty-print the feedback JSON
           this.submittedJobDesc.set(jobDesc);
           this.submittedResume.set(resume);
 
           this.submitted.set(true);
-          this.feedback.set(feedback);
+          this.feedback.set(res.feedback);
           this.loading.set(false);
           this.jobDesc = '';
           this.resume = '';

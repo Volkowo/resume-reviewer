@@ -88,6 +88,7 @@ export class ResumeReviewConfig {
             - Assign a unique evidenceID to each distinct piece of evidence.
             - Reuse an existing evidenceID when referencing the same evidence elsewhere.
         `;
+        // return 'reply with OK'
     }
 
     static setSchema(): Parameters<typeof z.fromJSONSchema>[0] {
