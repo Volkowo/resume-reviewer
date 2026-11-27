@@ -269,14 +269,7 @@ export class ResumeReviewConfig {
                 "requirementText": "An AWS Certified Cloud Practitioner certification.",
                 "matchType": "none",
                 "explanation": "The resume explicitly states 'None' in the certifications section, providing no evidence of the requested AWS certification.",
-                "evidence": [
-                    {
-                    "evidenceID": "EVD007",
-                    "sourceID": "resume-1",
-                    "sourceType": "resume",
-                    "sourceText": "None."
-                    }
-                ]
+                "evidence": []
                 }
             ],
             "suggestedActions": [
@@ -313,14 +306,7 @@ export class ResumeReviewConfig {
                 "requirementID": "REQ006",
                 "actionText": "If you are currently studying for or planning to sit the AWS Certified Cloud Practitioner exam, state this in the certifications section (e.g., 'AWS Certified Cloud Practitioner — In Progress'). Otherwise, consider working toward this certification to meet the requirement.",
                 "explanation": "The resume currently lists no certifications. Listing active progress or obtaining the certification will address a required qualification.",
-                "evidence": [
-                    {
-                    "evidenceID": "EVD007",
-                    "sourceID": "resume-1",
-                    "sourceType": "resume",
-                    "sourceText": "None."
-                    }
-                ]
+                "evidence": []
                 }
             ]
         }

@@ -72,6 +72,8 @@ export class Review implements OnInit {
 
   ngOnInit() {
     this.resetInput();
+
+    this.submit(); // this is for testing purposes, to see the output of the sample job description and resume. Remove this line when done testing.
   }
 
   // Look into this again and about the way to reset the input fields etc etc
@@ -123,5 +125,33 @@ export class Review implements OnInit {
       this.error.set('Please enter both a job description and a resume before submitting.');
     }
 
+  }
+
+  // returns the number of matches based on matchType in the output
+  countMatches(requirements: ReviewFeedback['requirements']) { // -> This means use the type of requirements from the ReviewFeedback interface.
+    var counterImplicitWeak = 0;
+    var counterImplicitStrong = 0;
+    var counterExplicit = 0;
+    var counterMissing = 0;
+
+    for (let requirement of requirements) {
+      var matchType = requirement.matchType;
+
+      switch (matchType) {
+        case "explicitMatch":
+          counterExplicit++;
+          break
+        case "implicitStrong":
+          counterImplicitStrong++;
+          break
+        case "implicitWeak":
+          counterImplicitWeak++;
+          break
+        case "none":
+          counterMissing++;
+          break
+      }
+    }
+    return {counterExplicit, counterImplicitStrong, counterImplicitWeak, counterMissing};
   }
 }
