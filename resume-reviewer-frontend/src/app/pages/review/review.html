@@ -63,18 +63,18 @@
                 <div>
                     <h4>How Well Do You Meet the Requirements</h4>
                     @for (requirement of review.requirements; track requirement.requirementID) {
-                        <review-card [title]="requirement.requirementText" [content]="requirement.explanation"></review-card>
+                        <review-card [title]="requirement.requirementText" [content]="requirement.explanation" [evidence]="requirement.evidence"></review-card>
                     }
                 </div>
 
                 <div>
                     <h4>Suggested Actions</h4>
                     @for (action of review.suggestedActions; track action.actionID) {
-                        <review-card [title]="action.actionText" [content]="action.explanation"></review-card>
+                        <review-card [title]="action.actionText" [content]="action.explanation" [evidence]="action.evidence"></review-card>
                     }
                 </div>
 
-                <pre>{{ review | json }}</pre>
+                <!-- <pre>{{ review | json }}</pre> -->
             }
         </main>
     </div>
