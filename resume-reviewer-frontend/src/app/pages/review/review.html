@@ -38,16 +38,29 @@
                 <h2> Review Summary </h2>
                 <p> {{review.reviewSummary}}</p>
 
-            <div class="grid grid-cols-4 gap-4">
                 @let counters = countMatches(review.requirements);
 
-                <p>Explicit Matches: {{ counters.counterExplicit }}</p>
-                <p>Implicit Strong Matches: {{ counters.counterImplicitStrong }}</p>
-                <p>Implicit Weak Matches: {{ counters.counterImplicitWeak }}</p>
-                <p>Missing Requirements: {{ counters.counterMissing }}</p>
-            </div>
+                @let matchCards = [
+                    {label: "Explicit Matches", count: counters.counterExplicit},
+                    {label: "Implicit Strong Matches", count: counters.counterImplicitStrong},
+                    {label: "Implicit Weak Matches", count: counters.counterImplicitWeak},
+                    {label: "Missing Requirements", count: counters.counterMissing}
+                ];
 
-            <pre>{{ review | json }}</pre>
+                <div class="row row-cols-4 g-3">
+                    @for (card of matchCards; track card.label) {
+                        <div class="col">
+                            <div class="card bg-light h-100">
+                                <div class="card-body py-2 text-center">
+                                    <p class="fs-3 fw-bold mb-1"> {{ card.count }} </p>
+                                    <p class="small text-body-secondary mb-1"> {{ card.label }} </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <pre>{{ review | json }}</pre>
             }
         </main>
     </div>
