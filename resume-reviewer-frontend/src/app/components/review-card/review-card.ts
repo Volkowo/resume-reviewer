@@ -1,0 +1,13 @@
+import { Component, input } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'review-card',
+  styleUrl: './review-card.css',
+  templateUrl: './review-card.html',
+})
+
+export class ReviewCard {
+  title = input.required<string>();
+  content = input.required<string>();
+}

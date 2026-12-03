@@ -4,9 +4,10 @@ import { HttpClient } from '@angular/common/http';
 import { MarkdownComponent } from 'ngx-markdown';
 import { JsonPipe } from '@angular/common';
 import type { ReviewFeedback } from './types/feedbackInterface'
+import { ReviewCard } from '../../components/review-card/review-card';
 
 @Component({
-  imports: [FormsModule, MarkdownComponent, JsonPipe],
+  imports: [FormsModule, MarkdownComponent, JsonPipe, ReviewCard],
   selector: 'app-review',
   styleUrl: './review.css',
   templateUrl: './review.html',

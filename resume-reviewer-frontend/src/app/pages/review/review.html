@@ -60,6 +60,20 @@
                     }
                 </div>
 
+                <div>
+                    <h4>How Well Do You Meet the Requirements</h4>
+                    @for (requirement of review.requirements; track requirement.requirementID) {
+                        <review-card [title]="requirement.requirementText" [content]="requirement.explanation"></review-card>
+                    }
+                </div>
+
+                <div>
+                    <h4>Suggested Actions</h4>
+                    @for (action of review.suggestedActions; track action.actionID) {
+                        <review-card [title]="action.actionText" [content]="action.explanation"></review-card>
+                    }
+                </div>
+
                 <pre>{{ review | json }}</pre>
             }
         </main>
