@@ -155,4 +155,23 @@ export class Review implements OnInit {
     }
     return {counterExplicit, counterImplicitStrong, counterImplicitWeak, counterMissing};
   }
+
+  formatMatchType(matchType: string) {
+    let formattedMatchType = '';
+    switch (matchType) {
+      case "explicitMatch":
+        formattedMatchType = "Explicit Match"
+        break
+      case "implicitStrong":
+        formattedMatchType = "Implicit Strong Match"
+        break
+      case "implicitWeak":
+        formattedMatchType = "Implicit Weak Match"
+        break
+      case "none":
+        formattedMatchType = "Missing"
+        break
+    }
+    return formattedMatchType;
+  }
 }

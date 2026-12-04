@@ -11,4 +11,5 @@ export class ReviewCard {
   title = input.required<string>();
   content = input.required<string>();
   evidence = input<{evidenceID: string, sourceID: string, sourceType: string, sourceText: string}[]>([]);
+  matchType = input<string>();
 }

@@ -1,17 +1,29 @@
-<div class="card">
+<div class="card my-3">
     <div class="card-body">
-        <h5>{{ title() }}</h5>
-        <p>{{ content() }}</p>
+        <div>
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <h5 class="fw-bold">{{ title() }}</h5>
 
+                @if (matchType(); as type) {
+                    <span class="badge text-bg-secondary">{{ type }}</span>
+                }
+            </div>
+            <p>{{ content() }}</p>
+        </div>
+
+        
         @if (evidence().length > 0) {
-            <h5>Supporting Evidence</h5>
-
-            @for (item of evidence(); track $index) {
-                <div class="rounded-lg bg-gray-100 p-4">
-                <p><strong>{{ item.sourceType }}</strong></p>
-                <blockquote>{{ item.sourceText }}</blockquote>
-                </div>
-            }
+            <div class="separator"></div>
+            <div class="mt-3">
+                <h5 class="fw-bold">Supporting Evidence</h5>
+    
+                @for (item of evidence(); track $index) {
+                    <div class="rounded-lg bg-gray-100 my-2 p-4">
+                        <p><strong>{{ item.sourceType }}</strong></p>
+                        <blockquote>{{ item.sourceText }}</blockquote>
+                    </div>
+                }
+            </div>
         } 
     </div>
 </div>

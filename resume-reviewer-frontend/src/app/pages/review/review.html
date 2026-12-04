@@ -35,7 +35,7 @@
             @if (feedback(); as review) {
                 <!-- <h4>Review</h4>
                 <markdown [data]="feedback()"></markdown> -->
-                <h2> Review Summary </h2>
+                <h4> Review Summary </h4>
                 <p> {{review.reviewSummary}}</p>
 
                 @let counters = countMatches(review.requirements);
@@ -47,7 +47,7 @@
                     {label: "Missing Requirements", count: counters.counterMissing}
                 ];
 
-                <div class="row row-cols-4 g-3">
+                <div class="row row-cols-4 g-3 pb-4">
                     @for (card of matchCards; track card.label) {
                         <div class="col">
                             <div class="card bg-light h-100">
@@ -60,15 +60,19 @@
                     }
                 </div>
 
-                <div>
-                    <h4>How Well Do You Meet the Requirements</h4>
+                <div class="separator"></div>
+
+                <div class="py-4">
+                    <h4 class="fw-bold">How Well Do You Meet the Requirements</h4>
                     @for (requirement of review.requirements; track requirement.requirementID) {
-                        <review-card [title]="requirement.requirementText" [content]="requirement.explanation" [evidence]="requirement.evidence"></review-card>
+                        <review-card [title]="requirement.requirementText" [content]="requirement.explanation" [evidence]="requirement.evidence" [matchType]="formatMatchType(requirement.matchType)"></review-card>
                     }
                 </div>
 
-                <div>
-                    <h4>Suggested Actions</h4>
+                <div class="separator"></div>
+
+                <div class="py-4">
+                    <h4 class="fw-bold">Suggested Actions</h4>
                     @for (action of review.suggestedActions; track action.actionID) {
                         <review-card [title]="action.actionText" [content]="action.explanation" [evidence]="action.evidence"></review-card>
                     }
