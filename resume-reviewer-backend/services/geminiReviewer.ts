@@ -11,7 +11,7 @@ const sampleOutput = ResumeReviewConfig.setSampleOutput();
 export class GeminiReviewer {
     async review(resume: string, jobDesc: string){
         const input = ResumeReviewConfig.setPrompt(resume, jobDesc);
-        return sampleOutput; // For now, return the sample output. Uncomment the code below to enable actual Gemini review.
+        // return sampleOutput; // For now, return the sample output. Uncomment the code below to enable actual Gemini review.
         const startedAt = performance.now();
         try {
             const interaction = await ai.interactions.create({

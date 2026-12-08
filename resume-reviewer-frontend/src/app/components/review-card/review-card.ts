@@ -12,4 +12,14 @@ export class ReviewCard {
   content = input.required<string>();
   evidence = input<{evidenceID: string, sourceID: string, sourceType: string, sourceText: string}[]>([]);
   matchType = input<string>();
+
+  // add more switch case once we have more match types.
+  formatSourceType(sourceType: string) {
+    switch (sourceType) {
+      case 'resume':
+        return 'Resume';
+      default:
+        return sourceType;
+    }
+  }
 }

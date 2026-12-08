@@ -19,7 +19,7 @@
     
                 @for (item of evidence(); track $index) {
                     <div class="rounded-lg bg-gray-100 my-2 p-4">
-                        <p><strong>{{ item.sourceType }}</strong></p>
+                        <p><strong>{{ formatSourceType(item.sourceType) }}</strong></p>
                         <blockquote>{{ item.sourceText }}</blockquote>
                     </div>
                 }

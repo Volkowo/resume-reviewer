@@ -74,7 +74,7 @@ export class Review implements OnInit {
   ngOnInit() {
     this.resetInput();
 
-    this.submit(); // this is for testing purposes, to see the output of the sample job description and resume. Remove this line when done testing.
+    // this.submit(); // this is for testing purposes, to see the output of the sample job description and resume. Remove this line when done testing.
   }
 
   // Look into this again and about the way to reset the input fields etc etc
@@ -94,8 +94,8 @@ export class Review implements OnInit {
       1. Put const jobDesc and resume BACK inside the if statement once done testing.
       2. Change jobDesc && resume inside if statement back to this.jobDesc && this.resume once done testing.
     */
-    const jobDesc = this.sampleJobDesc.trim();
-    const resume = this.sampleResume.trim();
+    const jobDesc = this.jobDesc.trim();
+    const resume = this.resume.trim();
 
     if(jobDesc && resume ) {
       this.loading.set(true);
@@ -156,22 +156,19 @@ export class Review implements OnInit {
     return {counterExplicit, counterImplicitStrong, counterImplicitWeak, counterMissing};
   }
 
+  // formats the matchType from the output to a more readable format
   formatMatchType(matchType: string) {
-    let formattedMatchType = '';
     switch (matchType) {
       case "explicitMatch":
-        formattedMatchType = "Explicit Match"
-        break
+        return "Explicit Match"
       case "implicitStrong":
-        formattedMatchType = "Implicit Strong Match"
-        break
+        return "Implicit Strong Match"
       case "implicitWeak":
-        formattedMatchType = "Implicit Weak Match"
-        break
+        return "Implicit Weak Match"
       case "none":
-        formattedMatchType = "Missing"
-        break
+        return "Missing"
+      default:
+        return matchType;
     }
-    return formattedMatchType;
   }
 }

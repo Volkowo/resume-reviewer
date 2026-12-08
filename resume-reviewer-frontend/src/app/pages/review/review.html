@@ -8,20 +8,31 @@
 <body>
     <div class="container">
         <main>
-            <div class="py-5 text-center">
-                <h1 class="h2">Resume Reviewer</h1>
-            </div>
-            <div class="">
-                <h4 class="mb-3">Job Description</h4>
-                <!-- // TODO: Check what novalidate is. -->
-                <form class="resumeReviewForm" novalidate>
-                    <label for="jobDescription" class="form-label">Job Description</label>
-                    <textarea class="form-control" id="jobDescription" rows="3" [(ngModel)]="jobDesc" name="jobDesc" placeholder="Enter the job description here."></textarea>
+            <div class="card my-4">
+                <div class="card-body">
+                    <h4 class="my-2">Review Your Resume</h4>
+                    <p class="text-body-secondary mb-4">
+                        Paste your job description and resume below
+                        to identify matching and missing requirements.
+                    </p>
 
-                    <label for="resume" class="form-label">Resume</label>
-                    <textarea class="form-control" id="resume" rows="3" [(ngModel)]="resume" name="resume" placeholder="Enter your resume here."></textarea>
-                    <button class="btn btn-primary" type="submit" (click)="submit()" [disabled]="loading()">Submit</button>
-                </form>
+                    <form class="resumeReviewForm" (ngSubmit)="submit()" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="jobDescription" class="form-label">Job Description</label>
+                                <textarea class="form-control" id="jobDescription" rows="3" [(ngModel)]="jobDesc" name="jobDesc" placeholder="Enter the job description here."></textarea>
+                                <p class="text-body-secondary mb-4">Include the responsibilities and requirements.</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="resume" class="form-label">Resume</label>
+                                <textarea class="form-control" id="resume" rows="3" [(ngModel)]="resume" name="resume" placeholder="Enter your resume here."></textarea>
+                                <p class="text-body-secondary mb-4">Include your skills, education, and experience.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" type="submit" (click)="submit()" [disabled]="loading()">Review Resume</button>
+                    </form>
+                </div>
             </div>
 
             @if (loading()) {
@@ -33,8 +44,6 @@
             }
 
             @if (feedback(); as review) {
-                <!-- <h4>Review</h4>
-                <markdown [data]="feedback()"></markdown> -->
                 <h4> Review Summary </h4>
                 <p> {{review.reviewSummary}}</p>
 
