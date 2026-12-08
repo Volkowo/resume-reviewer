@@ -87,24 +87,27 @@ export class Review implements OnInit {
     this.test.set('');
   }
 
-  submit() {
+  submit(sample: boolean = false) {
     if (this.loading()) {return;} // Prevent multiple submissions while loading
+    let jobDesc = '';
+    let resume = '';
 
-    /*
-      1. Put const jobDesc and resume BACK inside the if statement once done testing.
-      2. Change jobDesc && resume inside if statement back to this.jobDesc && this.resume once done testing.
-    */
-    const jobDesc = this.jobDesc.trim();
-    const resume = this.resume.trim();
+    if (sample){
+      jobDesc = this.sampleJobDesc;
+      resume = this.sampleResume;
+    } else {
+      jobDesc = this.jobDesc.trim();
+      resume = this.resume.trim();
 
-    if(jobDesc && resume ) {
+    }
+
+    if(jobDesc && resume) {
       this.loading.set(true);
       this.feedback.set(null);
       this.error.set('');
 
       this.http.post('http://localhost:3000/api/review', { jobDesc, resume }).subscribe({
         next: (res: any) => {
-          // const feedback = JSON.stringify(res.feedback, null, 2); // Pretty-print the feedback JSON
           this.submittedJobDesc.set(jobDesc);
           this.submittedResume.set(resume);
 

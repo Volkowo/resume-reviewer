@@ -14,7 +14,7 @@ interface OutputEvidence {
 interface OutputRequirements {
     requirementID: string;
     requirementText: string;
-    matchType: string;
+    matchType: 'explicitMatch' | 'implicitStrong' | 'implicitWeak' | 'none';
     explanation: string;
     evidence: OutputEvidence[];
 }

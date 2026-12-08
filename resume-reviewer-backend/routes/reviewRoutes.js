@@ -15,8 +15,6 @@ function route(app) {
         }
 
         const { jobDesc, resume } = req.body;
-        // console.log(`BACKEND - Review API is working with job description: ${jobDesc}`);
-        // console.log(`BACKEND - Review API is working with resume: ${resume}`);
 
         if(typeof jobDesc !== 'string' || !jobDesc.trim()) {
             return res.status(400).json({ message: 'Invalid input. Please provide a valid job description.' });
@@ -29,24 +27,13 @@ function route(app) {
         try {
             const feedback = await reviewer.review(resume, jobDesc);
 
-            // TESTING ZONE
-            const requirements = feedback.requirements;
-
-            requirement = countRequirement(requirements)
-
-            // console.log(`
-            // TOTAL REQUIREMENTS: ${requirement.totalRequirement}
-            // ========================================
-            // 1. Explicit Match: ${requirement.explicitMatch}
-            // 2. Implicit Match: ${requirement.implicitStrong + requirement.implicitWeak}
-            //     a. Implicit Weak Match: ${requirement.implicitWeak}
-            //     b. Implicit Strong Match: ${requirement.implicitStrong}
-            // 3. None Match: ${requirement.noneMatch}
-            // `)
-
             return res.json({ feedback });
         } catch (err) {
-            console.error('Error during review:', err);
+            console.error('Error during review:', {status: err?.status, message: err?.message});
+
+            if (err?.status === 503){
+                return res.status(503).json({ message: 'The review service is currently busy. Please try again later.'});
+            }
             return res.status(500).json({ message: 'An error occurred while processing the review.'});
         }
     });

@@ -1,13 +1,13 @@
 # After the front end is working
 
-- [ ] In `resume-reviewer-frontend/src/app/pages/review/types/feedbackInterface.ts`, narrow `matchType` from `string` to `'explicitMatch' | 'implicitStrong' | 'implicitWeak' | 'none'` so TypeScript can catch typos in the `countMatches()` switch cases.
-- [ ] Decide how the review API should pass error codes to the frontend. Show a specific retry message when Gemini is busy and a generic fallback for unexpected errors. Keep the pasted resume and job description so users can retry.
+- [X] In `resume-reviewer-frontend/src/app/pages/review/types/feedbackInterface.ts`, narrow `matchType` from `string` to `'explicitMatch' | 'implicitStrong' | 'implicitWeak' | 'none'` so TypeScript can catch typos in the `countMatches()` switch cases.
+- [X] Decide how the review API should pass error codes to the frontend. Show a specific retry message when Gemini is busy and a generic fallback for unexpected errors. Keep the pasted resume and job description so users can retry.
 
 ## After error messages and the request timeout are in place
 
 ### Portfolio demo
 
-- [ ] Add a **Try a sample review** option using the fictional résumé and job description. Use the existing `setSampleOutput()` fixture and label the feedback as pre-generated.
+- [X] Add a **Try a sample review** option using the fictional résumé and job description. Use the existing `setSampleOutput()` fixture and label the feedback as pre-generated.
 - [ ] Publish over HTTPS and configure Angular's `index.html` fallback so `/review` opens directly and survives a refresh.
 - [ ] Smoke-test the public link in a private browser window. Open `/review` directly, refresh it, and run the sample review.
 

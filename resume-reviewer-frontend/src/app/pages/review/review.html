@@ -30,7 +30,14 @@
                                 <p class="text-body-secondary mb-4">Include your skills, education, and experience.</p>
                             </div>
                         </div>
-                        <button class="btn btn-primary" type="submit" (click)="submit()" [disabled]="loading()">Review Resume</button>
+                        <button class="btn btn-primary" type="submit" [disabled]="loading()">
+                        Review Resume
+                        </button>
+
+                        <button class="btn btn-primary mx-3" type="button"
+                                (click)="submit(true)" [disabled]="loading()">
+                        Try a Sample Review
+                        </button>
                     </form>
                 </div>
             </div>
