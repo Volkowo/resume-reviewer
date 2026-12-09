@@ -1,1 +1,102 @@
-<p>review works!</p>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <main>
+            <div class="card my-4">
+                <div class="card-body">
+                    <h4 class="my-2">Review Your Resume</h4>
+                    <p class="text-body-secondary mb-4">
+                        Paste your job description and resume below
+                        to identify matching and missing requirements.
+                    </p>
+
+                    <form class="resumeReviewForm" (ngSubmit)="submit()" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="jobDescription" class="form-label">Job Description</label>
+                                <textarea class="form-control" id="jobDescription" rows="3" [(ngModel)]="jobDesc" name="jobDesc" placeholder="Enter the job description here."></textarea>
+                                <p class="text-body-secondary mb-4">Include the responsibilities and requirements.</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="resume" class="form-label">Resume</label>
+                                <textarea class="form-control" id="resume" rows="3" [(ngModel)]="resume" name="resume" placeholder="Enter your resume here."></textarea>
+                                <p class="text-body-secondary mb-4">Include your skills, education, and experience.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" type="submit" [disabled]="loading()">
+                        Review Resume
+                        </button>
+
+                        <button class="btn btn-primary mx-3" type="button"
+                                (click)="submit(true)" [disabled]="loading()">
+                        Try a Sample Review
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            @if (loading()) {
+                <p role="status">Reviewing your resume. Please wait…</p>
+            }
+
+            @if (error()) {
+                <p role="alert">{{ error() }}</p>
+            }
+
+            @if (feedback(); as review) {
+                <h4> Review Summary </h4>
+                <p> {{review.reviewSummary}}</p>
+
+                @let counters = countMatches(review.requirements);
+
+                @let matchCards = [
+                    {label: "Explicit Matches", count: counters.counterExplicit},
+                    {label: "Implicit Strong Matches", count: counters.counterImplicitStrong},
+                    {label: "Implicit Weak Matches", count: counters.counterImplicitWeak},
+                    {label: "Missing Requirements", count: counters.counterMissing}
+                ];
+
+                <div class="row row-cols-4 g-3 pb-4">
+                    @for (card of matchCards; track card.label) {
+                        <div class="col">
+                            <div class="card bg-light h-100">
+                                <div class="card-body py-2 text-center">
+                                    <p class="fs-3 fw-bold mb-1"> {{ card.count }} </p>
+                                    <p class="small text-body-secondary mb-1"> {{ card.label }} </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="py-4">
+                    <h4 class="fw-bold">How Well Do You Meet the Requirements</h4>
+                    @for (requirement of review.requirements; track requirement.requirementID) {
+                        <review-card [title]="requirement.requirementText" [content]="requirement.explanation" [evidence]="requirement.evidence" [matchType]="formatMatchType(requirement.matchType)"></review-card>
+                    }
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="py-4">
+                    <h4 class="fw-bold">Suggested Actions</h4>
+                    @for (action of review.suggestedActions; track action.actionID) {
+                        <review-card [title]="action.actionText" [content]="action.explanation" [evidence]="action.evidence"></review-card>
+                    }
+                </div>
+
+                <!-- <pre>{{ review | json }}</pre> -->
+            }
+        </main>
+    </div>
+</body>
+</html>

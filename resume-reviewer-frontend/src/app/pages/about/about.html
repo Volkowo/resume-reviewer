@@ -1,1 +1,200 @@
-<p>about works!</p>
+<div class="container">
+    <main>
+        <!-- Page Heading -->
+        <div class="py-5 text-center">
+            <h1 class="h2">About Resume Reviewer</h1>
+            <p class="text-body-secondary">
+                A transparent, evidence-based approach to resume reviews.
+            </p>
+        </div>
+
+        <!-- Project Overview -->
+        <section class="pb-4">
+            <h4 class="fw-bold mb-3">What is Resume Reviewer?</h4>
+
+            <p>
+                Resume Reviewer is an AI-powered web application
+                designed to help job seekers evaluate their resumes
+                against specific job descriptions.
+            </p>
+
+            <p>
+                Rather than providing a single resume compatibility
+                score, the application identifies individual job
+                requirements, evaluates supporting evidence from
+                the submitted resume, and provides actionable
+                suggestions for improvement.
+            </p>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- How It Works -->
+        <section class="py-4">
+            <h4 class="fw-bold mb-3">How Does It Work?</h4>
+
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+                <div class="col">
+                    <div class="card bg-light h-100">
+                        <div class="card-body text-center p-4">
+                            <p class="fs-2 fw-bold text-body-secondary">
+                                01
+                            </p>
+                            <h5>Submit</h5>
+                            <p class="mb-0">
+                                Provide your resume and the job
+                                description you wish to apply for.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card bg-light h-100">
+                        <div class="card-body text-center p-4">
+                            <p class="fs-2 fw-bold text-body-secondary">
+                                02
+                            </p>
+                            <h5>Analyse</h5>
+                            <p class="mb-0">
+                                AI identifies individual job requirements
+                                and evaluates them against your resume.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card bg-light h-100">
+                        <div class="card-body text-center p-4">
+                            <p class="fs-2 fw-bold text-body-secondary">
+                                03
+                            </p>
+                            <h5>Review</h5>
+                            <p class="mb-0">
+                                Explore requirement classifications,
+                                supporting evidence, and suggested
+                                improvements.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- Match Classifications -->
+        <section class="py-4">
+            <h4 class="fw-bold mb-3">
+                Understanding The Result
+            </h4>
+
+            <p>
+                Each identified job requirement is classified into
+                one of four categories based on the evidence
+                available in the submitted resume.
+            </p>
+
+            <div class="d-flex flex-column gap-3">
+                <div class="ps-3">
+                    <h5>Explicit Match</h5>
+                    <p class="mb-0">
+                        The resume directly demonstrates the
+                        stated requirement.
+                    </p>
+                </div>
+
+                <div class="ps-3">
+                    <h5>Strong Implicit Match</h5>
+                    <p class="mb-0">
+                        The resume provides substantial indirect
+                        evidence that supports the requirement,
+                        even when it is not explicitly stated.
+                    </p>
+                </div>
+
+                <div class="ps-3">
+                    <h5>Weak Implicit Match</h5>
+                    <p class="mb-0">
+                        The resume demonstrates limited, related,
+                        or transferable evidence, but does not
+                        sufficiently establish the requirement.
+                    </p>
+                </div>
+
+                <div class="ps-3">
+                    <h5>Missing Requirement</h5>
+                    <p class="mb-0">
+                        No sufficient supporting evidence was
+                        identified in the submitted resume.
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-body-secondary small mt-3 mb-0">
+                A missing requirement does not necessarily mean
+                that the candidate lacks the skill or experience.
+                It means that the submitted resume does not
+                sufficiently demonstrate it.
+            </p>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- Technology Stack -->
+        <section class="py-4">
+            <h4 class="fw-bold mb-3">Built With</h4>
+
+            <div class="row row-cols-2 row-cols-md-3 g-3">
+                @for (tech of [
+                    { name: "Angular", type: "Frontend Framework" },
+                    { name: "Bootstrap", type: "UI Framework" },
+                    { name: "TypeScript", type: "Programming Language" },
+                    { name: "Node.js", type: "Backend Runtime" },
+                    { name: "Express.js", type: "Backend Framework" },
+                    { name: "Google Gemini", type: "AI Integration" }
+                ]; track tech.name) {
+                    <div class="col">
+                        <div class="card bg-light h-100">
+                            <div class="card-body text-center">
+                                <h6 class="fw-bold mb-1">
+                                    {{ tech.name }}
+                                </h6>
+
+                                <p class="small text-body-secondary mb-0">
+                                    {{ tech.type }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- Project Status and Disclaimer -->
+        <section class="py-4">
+            <h4 class="fw-bold mb-3">
+                Project Status & Limitations
+            </h4>
+
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5>Currently in Development</h5>
+
+                    <p>
+                        Resume Reviewer is an independent software development project currently under active development.
+                        Features and functionality may change as development progresses.
+                    </p>
+
+                    <p class="mb-0">
+                        AI-generated reviews may contain inaccuracies or misinterpretations.
+                        Results should be used as guidance rather than a definitive assessment of a candidate's suitability for a role.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>

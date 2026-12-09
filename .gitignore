@@ -134,3 +134,9 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Agents Skills
+.agents/
+
+# Local response example
+/resume-reviewer-backend/routes/test.json

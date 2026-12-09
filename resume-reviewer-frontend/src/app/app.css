@@ -33,6 +33,12 @@
 .mobile-menu-links > :not(:last-child) { margin-bottom: .25rem; }
 .mobile-nav-link { display: block; font-size: 1rem; line-height: 1.5rem; }
 .navbar-link.active, .mobile-nav-link.active { background: var(--color-gray-900); color: white; }
+.navbar-brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: white;
+}
 @media (min-width: 40rem) {
   .navbar-container { padding-inline: 1.5rem; }
   .mobile-menu-controls, .mobile-menu { display: none; }
