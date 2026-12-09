@@ -1,5 +1,20 @@
 # Resume Reviewer
 
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+  - [AI Disclaimer](#ai-disclaimer)
+- [Features](#features)
+  - [Match Classification](#match-classification)
+- [Technology Stack](#technology-stack)
+- [Roadmap](#roadmap)
+- [Limitations](#limitations)
+- [Out of Scope](#out-of-scope)
+
+---
+
 ## Overview
 
 Resume Reviewer is an AI-powered web application that evaluates a submitted resume against a job description, classifies individual requirements based on the available evidence, and provides actionable recommendations for improvement. Rather than assigning an overall resume compatibility score, the application focuses on requirement-level analysis.
@@ -38,11 +53,7 @@ The current version of the application have the following features:
 - **Resume and Job Description Input** → Allows users to submit their resume and job description as plain text for analysis.
 - **Review Summary** → Provides a general assessment of how well the submitted resume addresses the requirements listed in the job description.
 - **Job Requirement Extraction** → The API identifies individual requirements from the provided job description, including technical skills, qualifications, experience, and soft skills.
-- **Requirement Match Classification** → Evaluates each requirement against the submitted resume and classifies it into one of four categories:
-  - **Explicit Match** →  The resume directly states or demonstrates the requirement.
-  - **Strong Implicit Match** → The resume provides strong indirect evidence of the requirement without explicitly stating it.
-  - **Weak Implicit Match** → The resume provides limited, indirect, or transferable evidence of the requirement.
-  - **No Match** → No relevant evidence of the requirement is found in the resume.
+- **Requirement Match Classification** — Evaluates each requirement against the submitted resume and classifies it based on the available evidence. See [Match Classification](#match-classification) for further details.
 - **Match Breakdown** → Displays the number of requirements belonging to each match classification.
 - **Supporting Evidence and Explanations** → Provides evidence extracted from the submitted resume, where available, alongside an explanation of each match classification.
 - **Improvement Suggestions** → Provides recommendations to improve resume alignment with the job description, without fabricating skills, qualifications, or experiences.
@@ -56,8 +67,79 @@ As stated in [Features](#features), each requirement will be evaluated against t
 3. **Weak Implicit Match** → The resume provides limited, indirect, or transferable evidence of the requirement.
 4. **No Match** → No relevant evidence of the requirement is found in the resume.
 
+An example of each classification would look like this:
+
+| Classification | Job Requirement | Resume Evidence |
+| --- | --- | --- |
+| **Explicit Match** | Experience with Angular | Developed a web application using Angular. |
+| **Strong Implicit Match** | Problem-solving skills | Investigated and resolved a complex application defect. |
+| **Weak Implicit Match** | Experience with PostgreSQL | Experience developing applications using MySQL. |
+| **No Match** | Experience with Kubernetes | No relevant evidence found. |
+
 ## Technology Stack
+
+```mermaid
+flowchart TD
+    A[Angular Frontend] <-->|HTTP / JSON| B[Express Backend]
+    B <--> C[Google Gemini API]
+    B --- D[Prompt Generation]
+    B --- E[Schema Validation]
+    B --- F[Response Processing]
+```
+
+(I asked AI to help make the flowchart since initially this part was really lengthy)
 
 ## Roadmap
 
+### Core Functionality
+
+- [x] Initial frontend and backend setup
+- [x] Resume and job description input
+- [x] Google Gemini API integration
+- [x] Structured AI response generation
+- [x] Requirement match classification
+- [x] Requirement match breakdown
+- [x] Improvement recommendations
+- [x] Initial user interface styling
+- [x] About page
+
+### Testing and Reliability
+
+- [x] Initial API error handling
+- [ ] End-to-end testing
+- [ ] Comprehensive edge case testing
+- [ ] Further improvements to AI response reliability
+
+### Future Development
+
+- [ ] Public demo of the website
+- [ ] MongoDB database integration
+- [ ] Job application tracker (This one will be showcase-only if I publish a public demo)
+- [ ] Resume file upload support
+- [ ] Interactive resume preview
+- [ ] Evidence highlighting within the resume
+- [ ] Review history
+- [ ] Additional user experience improvements
+
 ## Limitations
+
+As the project is still a work in progress, the current implementation has several limitations:
+
+- AI-generated reviews may contain inaccuracies, inconsistencies, or incorrect requirement classifications.
+- Review results may vary between submissions, even when using the same resume and job description.
+- The accuracy of the review depends on the quality, clarity, and completeness of the provided resume and job description.
+- The current version of the application only evaluates evidence available in the submitted resume and cannot assess skills or experiences that are not documented.
+- The application is currently dependent on the availability, rate limits, and usage quotas of the Google Gemini API as I am using the free token from Gemini.
+- Resume and job description inputs are currently limited to plain text. Direct file uploads are not yet supported.
+
+## Out of Scope
+
+Resume Reviewer is designed to assist myself in reviewing and improving their resumes. It is not intended to:
+
+- Replicate the behaviour of Applicant Tracking Systems (ATS).
+- Determine a candidate's overall suitability for a role.
+- Predict or guarantee whether a candidate will receive an interview or job offer.
+- Replace professional recruitment or career advice.
+- Fully automate the job application process.
+
+In the case I make this public, *users are encouraged to critically evaluate the AI-generated feedback before making changes to their resumes.*
